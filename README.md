@@ -45,9 +45,23 @@ On a Tiny Tapeout demo board, select this design after it has been manufactured,
 
 The generated layout contains one AND standard cell and seven buffer/delay cells, excluding filler and tap cells. The build reports 0.508% utilisation and 790 µm of wire length.
 
+### Full tile and routing
+
+The complete tile, viewed from above with filler cells hidden. The horizontal and vertical metal grid spans the tile; the functional logic occupies a small area near the top.
+
+![Full chip tile from above, with routing visible and filler cells hidden](docs/ba023a583cb80b61.jpeg)
+
+### AND cell: top view
+
 ![Top-down close-up of the AND standard cell, with filler cells and top-level routing hidden](docs/1bbcbb531df4ad6d.jpeg)
 
 The close-up isolates the `gf180mcu_fd_sc_mcu7t5v0__and2_1` cell. Blue metal connections, pink polysilicon, and the underlying device regions are visible. Filler cells and top-level routing are hidden to expose the gate structure.
+
+### AND cell: perspective view
+
+A second angle makes the stacked layers and connections easier to distinguish. This is a rendered layout view, not a microscope image.
+
+![Perspective close-up of the AND standard cell showing its stacked layers](docs/52d6e36d9aa3593b.jpeg)
 
 [Explore the full layout in 3D](https://gds-viewer.tinytapeout.com/?model=https://realwarrenlee.github.io/tiny-tapeout-and-gate/tinytapeout.oas&pdk=gf180mcuD).
 

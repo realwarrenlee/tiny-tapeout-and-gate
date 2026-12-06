@@ -10,6 +10,10 @@ DIP switches 1 and 2 select the word. Switch 3 selects normal or fast playback. 
 
 A short blank separates every letter, including the two Ls in HELLO and the two Os in COOL. An extra blank slot separates repetitions. The display shows one character at a time, not a whole word at once. O looks like 0, and S looks like 5.
 
+![RTL simulation showing HELLO, HOPE, COOL and SOUL letter by letter](docs/word-player.gif)
+
+The GIF renders the segment outputs captured from the passing RTL simulation at normal speed. It demonstrates the four switch settings in turn; physical-board and chip-layout verification are separate.
+
 At a **256 Hz project clock**, normal playback lights each letter for **375 ms**, followed by **125 ms blank**. The last letter is followed by **625 ms blank** before the word repeats. Fast playback halves these times. No external components are required.
 
 ## Pinout
@@ -72,6 +76,7 @@ The supplied workshop guide describes a Wokwi submission. This upgrade uses Veri
 - [.github/workflows](.github/workflows): RTL tests, layout, precheck, viewer and documentation builds.
 - [src/project.v](src/project.v): synchronizers, playback counter and segment lookup.
 - [test/test.py](test/test.py): cycle-by-cycle functional regression.
+- [tools/render_preview.py](tools/render_preview.py): regenerate the GIF after running the tests; requires Pillow (`pip install Pillow`).
 
 To rebuild a changed circuit, update the Verilog, run the tests, push the revision, and check **Actions → gds**. After GDS and precheck pass, submit a new revision through the portal. Editing the old Wokwi project no longer changes this design.
 

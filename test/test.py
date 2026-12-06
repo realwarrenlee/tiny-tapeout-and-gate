@@ -1,4 +1,6 @@
 import cocotb
+import json
+from pathlib import Path
 from cocotb.triggers import Timer
 
 WORDS = ("HELLO", "HOPE", "COOL", "SOUL")
@@ -33,6 +35,7 @@ async def reset(dut, switches):
 async def playback(dut):
     dut.ena.value = 1
     dut.uio_in.value = 0
+    preview = []
     for fast in range(2):
         tick_cycles = 16 if fast else 32
         slot_cycles = 4 * tick_cycles
@@ -53,7 +56,11 @@ async def playback(dut):
                 assert int(dut.uo_out.value) == expected, (word, fast, elapsed)
                 assert int(dut.uio_oe.value) == 0
                 assert int(dut.uio_out.value) == 0
+                if not fast and elapsed < (len(word) + 1) * slot_cycles and elapsed % tick_cycles == 0:
+                    preview.append({"word": word, "selection": selection,
+                                    "segments": int(dut.uo_out.value)})
                 await cycle(dut)
+    Path("sim_build/preview.json").write_text(json.dumps(preview), encoding="utf-8")
 
 
 @cocotb.test()

@@ -9,7 +9,7 @@ module tb;
     reg [7:0] ui_in = 0;
     reg [7:0] uio_in = 0;
     wire [7:0] uo_out, uio_out, uio_oe;
-    tt_um_realwarrenlee_word_player user_project (
+    tt_um_wokwi_482647048576742401 user_project (
 `ifdef GL_TEST
         .VPWR(1'b1), .VGND(1'b0),
 `endif

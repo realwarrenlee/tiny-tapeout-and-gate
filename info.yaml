@@ -3,12 +3,10 @@ project:
   author: "Warren Lee"
   discord: ""
   description: "HELLO, HOPE, COOL and SOUL played letter by letter on a seven-segment display"
-  language: "Verilog"
+  language: "Wokwi"
+  wokwi_id: "482647048576742401"
   clock_hz: 256
   tiles: "1x1"
-  top_module: "tt_um_realwarrenlee_word_player"
-  source_files:
-    - "project.v"
 pinout:
   ui[0]: "MESSAGE0"
   ui[1]: "MESSAGE1"

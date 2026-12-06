@@ -5,7 +5,7 @@
 SIM ?= icarus
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(CURDIR)/../src
-PROJECT_SOURCES = project.v
+PROJECT_SOURCES = tt_um_wokwi_482647048576742401.v cells.v
 
 ifneq ($(GATES),yes)
 

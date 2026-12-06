@@ -10,4 +10,5 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y iverilog
       - run: pip install -r test/requirements.txt
+      - run: python tools/fetch_wokwi.py --check
       - run: make -C test

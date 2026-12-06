@@ -1,0 +1,2991 @@
+{
+  "version": 1,
+  "author": "Warren Lee",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-dip-switch-8",
+      "id": "sw1",
+      "top": -176.5,
+      "left": -94.5,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-clock-generator",
+      "id": "clock1",
+      "top": -355.2,
+      "left": -115.2,
+      "attrs": {
+        "frequency": "256"
+      }
+    },
+    {
+      "type": "wokwi-gnd",
+      "id": "pwr2",
+      "top": -76.8,
+      "left": 565.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "pwr1",
+      "top": -229.64,
+      "left": -115.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-7segment",
+      "id": "sevseg1",
+      "top": -183.24,
+      "left": 552.28,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw2",
+      "top": -370,
+      "left": -35.3,
+      "attrs": {
+        "value": "1"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -349,
+      "left": 19.2,
+      "attrs": {
+        "color": "grey",
+        "label": "Step",
+        "bounce": "0",
+        "key": "s"
+      }
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "pwr3",
+      "top": -373.64,
+      "left": 105.6,
+      "attrs": {}
+    },
+    {
+      "type": "board-tt-block-input",
+      "id": "ttin",
+      "top": -228.13,
+      "left": 4.8,
+      "attrs": {
+        "verilogRole": "input"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": -301,
+      "left": -134.4,
+      "attrs": {
+        "color": "grey",
+        "label": "RESET",
+        "bounce": "0",
+        "key": "r"
+      }
+    },
+    {
+      "type": "wokwi-gnd",
+      "id": "gnd1",
+      "top": -259.2,
+      "left": -163.8,
+      "attrs": {}
+    },
+    {
+      "type": "board-tt-block-output",
+      "id": "ttout",
+      "top": -208.93,
+      "left": 360,
+      "attrs": {
+        "verilogRole": "output"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -293.65,
+      "left": -211.2,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "pwr5",
+      "top": -325.64,
+      "left": -230.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": 80,
+      "left": -144,
+      "attrs": {
+        "text": "SW2 SW1: 00 HELLO | 01 HOPE | 10 COOL | 11 SOUL\nSW3: OFF normal, ON fast | SW4-8 unused"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": -288,
+      "left": 38.4,
+      "attrs": {
+        "text": "Automatic clock / manual Step"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": -432,
+      "left": -230.4,
+      "attrs": {
+        "text": "TINY WORD PLAYER\n1. Press Play, then tap RESET"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text5",
+      "top": -268.8,
+      "left": 374.4,
+      "attrs": {
+        "text": "One letter at a time; words repeat"
+      }
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate0",
+      "left": 0.0,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate1",
+      "left": 153.6,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate2",
+      "left": 307.2,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate3",
+      "left": 460.79999999999995,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate4",
+      "left": 614.4,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate5",
+      "left": 768.0,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "gate6",
+      "left": 921.5999999999999,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate7",
+      "left": 1075.2,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate8",
+      "left": 1228.8,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate9",
+      "left": 1382.3999999999999,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate10",
+      "left": 1536.0,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate11",
+      "left": 1689.6,
+      "top": 250.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate12",
+      "left": 0.0,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate13",
+      "left": 153.6,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate14",
+      "left": 307.2,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate15",
+      "left": 460.79999999999995,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate16",
+      "left": 614.4,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate17",
+      "left": 768.0,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate18",
+      "left": 921.5999999999999,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate19",
+      "left": 1075.2,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate20",
+      "left": 1228.8,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate21",
+      "left": 1382.3999999999999,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "gate22",
+      "left": 1536.0,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate23",
+      "left": 1689.6,
+      "top": 374.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate24",
+      "left": 0.0,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate25",
+      "left": 153.6,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate26",
+      "left": 307.2,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate27",
+      "left": 460.79999999999995,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "gate28",
+      "left": 614.4,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate29",
+      "left": 768.0,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "gate30",
+      "left": 921.5999999999999,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate31",
+      "left": 1075.2,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "gate32",
+      "left": 1228.8,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate33",
+      "left": 1382.3999999999999,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "gate34",
+      "left": 1536.0,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate35",
+      "left": 1689.6,
+      "top": 499.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate36",
+      "left": 0.0,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate37",
+      "left": 153.6,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate38",
+      "left": 307.2,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate39",
+      "left": 460.79999999999995,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate40",
+      "left": 614.4,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate41",
+      "left": 768.0,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate42",
+      "left": 921.5999999999999,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate43",
+      "left": 1075.2,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate44",
+      "left": 1228.8,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate45",
+      "left": 1382.3999999999999,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mux-2",
+      "id": "gate46",
+      "left": 1536.0,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate47",
+      "left": 1689.6,
+      "top": 624.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate48",
+      "left": 0.0,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate49",
+      "left": 153.6,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate50",
+      "left": 307.2,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate51",
+      "left": 460.79999999999995,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate52",
+      "left": 614.4,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate53",
+      "left": 768.0,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate54",
+      "left": 921.5999999999999,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate55",
+      "left": 1075.2,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate56",
+      "left": 1228.8,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate57",
+      "left": 1382.3999999999999,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate58",
+      "left": 1536.0,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate59",
+      "left": 1689.6,
+      "top": 749.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate60",
+      "left": 0.0,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate61",
+      "left": 153.6,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate62",
+      "left": 307.2,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate63",
+      "left": 460.79999999999995,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate64",
+      "left": 614.4,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate65",
+      "left": 768.0,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate66",
+      "left": 921.5999999999999,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate67",
+      "left": 1075.2,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate68",
+      "left": 1228.8,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate69",
+      "left": 1382.3999999999999,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate70",
+      "left": 1536.0,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate71",
+      "left": 1689.6,
+      "top": 874.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate72",
+      "left": 0.0,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "gate73",
+      "left": 153.6,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate74",
+      "left": 307.2,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mux-2",
+      "id": "gate75",
+      "left": 460.79999999999995,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate76",
+      "left": 614.4,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate77",
+      "left": 768.0,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate78",
+      "left": 921.5999999999999,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate79",
+      "left": 1075.2,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate80",
+      "left": 1228.8,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate81",
+      "left": 1382.3999999999999,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate82",
+      "left": 1536.0,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate83",
+      "left": 1689.6,
+      "top": 998.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate84",
+      "left": 0.0,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate85",
+      "left": 153.6,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate86",
+      "left": 307.2,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate87",
+      "left": 460.79999999999995,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate88",
+      "left": 614.4,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate89",
+      "left": 768.0,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate90",
+      "left": 921.5999999999999,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate91",
+      "left": 1075.2,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate92",
+      "left": 1228.8,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate93",
+      "left": 1382.3999999999999,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate94",
+      "left": 1536.0,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate95",
+      "left": 1689.6,
+      "top": 1123.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate96",
+      "left": 0.0,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate97",
+      "left": 153.6,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate98",
+      "left": 307.2,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate99",
+      "left": 460.79999999999995,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate100",
+      "left": 614.4,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate101",
+      "left": 768.0,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate102",
+      "left": 921.5999999999999,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate103",
+      "left": 1075.2,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate104",
+      "left": 1228.8,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "gate105",
+      "left": 1382.3999999999999,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate106",
+      "left": 1536.0,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "gate107",
+      "left": 1689.6,
+      "top": 1248.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "gate108",
+      "left": 0.0,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate109",
+      "left": 153.6,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate110",
+      "left": 307.2,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate111",
+      "left": 460.79999999999995,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate112",
+      "left": 614.4,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate113",
+      "left": 768.0,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate114",
+      "left": 921.5999999999999,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "gate115",
+      "left": 1075.2,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "gate116",
+      "left": 1228.8,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate117",
+      "left": 1382.3999999999999,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate118",
+      "left": 1536.0,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate119",
+      "left": 1689.6,
+      "top": 1373.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate120",
+      "left": 0.0,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate121",
+      "left": 153.6,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate122",
+      "left": 307.2,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate123",
+      "left": 460.79999999999995,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate124",
+      "left": 614.4,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate125",
+      "left": 768.0,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate126",
+      "left": 921.5999999999999,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate127",
+      "left": 1075.2,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate128",
+      "left": 1228.8,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate129",
+      "left": 1382.3999999999999,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate130",
+      "left": 1536.0,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate131",
+      "left": 1689.6,
+      "top": 1498.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate132",
+      "left": 0.0,
+      "top": 1622.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate133",
+      "left": 153.6,
+      "top": 1622.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-d",
+      "id": "gate134",
+      "left": 307.2,
+      "top": 1622.8,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "pwr1:VCC",
+      "sw1:8a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:7a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:6a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:5a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:4a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:1a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:2a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:3a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ttout:EXTOUT0",
+      "sevseg1:A",
+      "green",
+      [
+        "h21.01",
+        "v-28.8",
+        "h96"
+      ]
+    ],
+    [
+      "ttout:EXTOUT1",
+      "sevseg1:B",
+      "green",
+      [
+        "h11.41",
+        "v-48",
+        "h122.99",
+        "v41.34"
+      ]
+    ],
+    [
+      "ttout:EXTOUT2",
+      "sevseg1:C",
+      "green",
+      [
+        "h30.61",
+        "v-38.4",
+        "h115.2",
+        "v105.6",
+        "h-28.8"
+      ]
+    ],
+    [
+      "ttout:EXTOUT3",
+      "sevseg1:D",
+      "green",
+      [
+        "h57.6",
+        "v57.6",
+        "h48"
+      ]
+    ],
+    [
+      "sevseg1:E",
+      "ttout:EXTOUT4",
+      "green",
+      [
+        "v9.6",
+        "h-48",
+        "v-38.4"
+      ]
+    ],
+    [
+      "ttout:EXTOUT5",
+      "sevseg1:F",
+      "green",
+      [
+        "h69.01",
+        "v-57.6",
+        "h28.8"
+      ]
+    ],
+    [
+      "ttout:EXTOUT6",
+      "sevseg1:G",
+      "green",
+      [
+        "h78.61",
+        "v-57.6"
+      ]
+    ],
+    [
+      "ttout:EXTOUT7",
+      "sevseg1:DP",
+      "green",
+      [
+        "v28.8",
+        "h136.21"
+      ]
+    ],
+    [
+      "pwr2:GND",
+      "sevseg1:COM.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw2:1",
+      "clock1:CLK",
+      "blue",
+      [
+        "h-19.2",
+        "v-57.6"
+      ]
+    ],
+    [
+      "sw1:1b",
+      "ttin:EXTIN0",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "sw1:2b",
+      "ttin:EXTIN1",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:EXTIN2",
+      "sw1:3b",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:EXTIN3",
+      "sw1:4b",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "sw1:5b",
+      "ttin:EXTIN4",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:EXTIN5",
+      "sw1:6b",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "sw1:7b",
+      "ttin:EXTIN6",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "sw1:8b",
+      "ttin:EXTIN7",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw2:2",
+      "ttin:EXTCLK",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "btn1:1.l",
+      "sw2:3",
+      "blue",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr3:VCC",
+      "btn1:2.r",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "btn2:2.l",
+      "gnd1:GND",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:EXTRST_N",
+      "btn2:1.r",
+      "orange",
+      [
+        "h-38.4",
+        "v-96"
+      ]
+    ],
+    [
+      "btn2:1.l",
+      "r2:2",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr5:VCC",
+      "r2:1",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "gate103:OUT",
+      "gate0:A",
+      "green",
+      []
+    ],
+    [
+      "gate115:OUT",
+      "gate0:B",
+      "green",
+      []
+    ],
+    [
+      "gate110:OUT",
+      "gate1:A",
+      "green",
+      []
+    ],
+    [
+      "gate113:OUT",
+      "gate1:B",
+      "green",
+      []
+    ],
+    [
+      "gate0:OUT",
+      "gate2:A",
+      "green",
+      []
+    ],
+    [
+      "gate1:OUT",
+      "gate2:B",
+      "green",
+      []
+    ],
+    [
+      "gate124:Q",
+      "gate3:A",
+      "green",
+      []
+    ],
+    [
+      "gate121:Q",
+      "gate3:B",
+      "green",
+      []
+    ],
+    [
+      "gate90:OUT",
+      "gate4:A",
+      "green",
+      []
+    ],
+    [
+      "gate91:OUT",
+      "gate4:B",
+      "green",
+      []
+    ],
+    [
+      "gate85:OUT",
+      "gate5:A",
+      "green",
+      []
+    ],
+    [
+      "gate125:Q",
+      "gate5:B",
+      "green",
+      []
+    ],
+    [
+      "gate124:Q",
+      "gate6:A",
+      "green",
+      []
+    ],
+    [
+      "gate4:OUT",
+      "gate6:B",
+      "green",
+      []
+    ],
+    [
+      "gate5:OUT",
+      "gate7:A",
+      "green",
+      []
+    ],
+    [
+      "gate6:OUT",
+      "gate7:B",
+      "green",
+      []
+    ],
+    [
+      "gate87:OUT",
+      "gate8:A",
+      "green",
+      []
+    ],
+    [
+      "gate7:OUT",
+      "gate8:B",
+      "green",
+      []
+    ],
+    [
+      "gate0:OUT",
+      "gate9:A",
+      "green",
+      []
+    ],
+    [
+      "gate8:OUT",
+      "gate9:B",
+      "green",
+      []
+    ],
+    [
+      "gate124:Q",
+      "gate10:A",
+      "green",
+      []
+    ],
+    [
+      "gate116:OUT",
+      "gate10:B",
+      "green",
+      []
+    ],
+    [
+      "gate110:OUT",
+      "gate11:A",
+      "green",
+      []
+    ],
+    [
+      "gate10:OUT",
+      "gate11:B",
+      "green",
+      []
+    ],
+    [
+      "gate9:OUT",
+      "gate12:A",
+      "green",
+      []
+    ],
+    [
+      "gate11:OUT",
+      "gate12:B",
+      "green",
+      []
+    ],
+    [
+      "gate125:Q",
+      "gate13:A",
+      "green",
+      []
+    ],
+    [
+      "gate9:OUT",
+      "gate13:B",
+      "green",
+      []
+    ],
+    [
+      "gate86:OUT",
+      "gate14:A",
+      "green",
+      []
+    ],
+    [
+      "gate124:Q",
+      "gate14:B",
+      "green",
+      []
+    ],
+    [
+      "gate14:OUT",
+      "gate15:IN",
+      "green",
+      []
+    ],
+    [
+      "gate116:OUT",
+      "gate16:A",
+      "green",
+      []
+    ],
+    [
+      "gate7:OUT",
+      "gate16:B",
+      "green",
+      []
+    ],
+    [
+      "gate14:OUT",
+      "gate17:A",
+      "green",
+      []
+    ],
+    [
+      "gate16:OUT",
+      "gate17:B",
+      "green",
+      []
+    ],
+    [
+      "gate13:OUT",
+      "gate18:A",
+      "green",
+      []
+    ],
+    [
+      "gate17:OUT",
+      "gate18:B",
+      "green",
+      []
+    ],
+    [
+      "gate110:OUT",
+      "gate19:A",
+      "green",
+      []
+    ],
+    [
+      "gate18:OUT",
+      "gate19:B",
+      "green",
+      []
+    ],
+    [
+      "gate126:Q",
+      "gate20:A",
+      "green",
+      []
+    ],
+    [
+      "gate0:OUT",
+      "gate20:B",
+      "green",
+      []
+    ],
+    [
+      "gate86:OUT",
+      "gate21:A",
+      "green",
+      []
+    ],
+    [
+      "gate87:OUT",
+      "gate21:B",
+      "green",
+      []
+    ],
+    [
+      "gate85:OUT",
+      "gate22:A",
+      "green",
+      []
+    ],
+    [
+      "gate21:OUT",
+      "gate22:B",
+      "green",
+      []
+    ],
+    [
+      "gate16:OUT",
+      "gate23:A",
+      "green",
+      []
+    ],
+    [
+      "gate22:OUT",
+      "gate23:B",
+      "green",
+      []
+    ],
+    [
+      "gate20:OUT",
+      "gate24:A",
+      "green",
+      []
+    ],
+    [
+      "gate23:OUT",
+      "gate24:B",
+      "green",
+      []
+    ],
+    [
+      "gate110:OUT",
+      "gate25:A",
+      "green",
+      []
+    ],
+    [
+      "gate24:OUT",
+      "gate25:B",
+      "green",
+      []
+    ],
+    [
+      "gate103:OUT",
+      "gate26:A",
+      "green",
+      []
+    ],
+    [
+      "gate110:OUT",
+      "gate26:B",
+      "green",
+      []
+    ],
+    [
+      "gate92:OUT",
+      "gate27:A",
+      "green",
+      []
+    ],
+    [
+      "gate26:OUT",
+      "gate27:B",
+      "green",
+      []
+    ],
+    [
+      "gate127:Q",
+      "gate28:A",
+      "green",
+      []
+    ],
+    [
+      "gate128:Q",
+      "gate28:B",
+      "green",
+      []
+    ],
+    [
+      "gate26:OUT",
+      "gate29:A",
+      "green",
+      []
+    ],
+    [
+      "gate28:OUT",
+      "gate29:B",
+      "green",
+      []
+    ],
+    [
+      "gate129:Q",
+      "gate30:A",
+      "green",
+      []
+    ],
+    [
+      "gate98:OUT",
+      "gate30:B",
+      "green",
+      []
+    ],
+    [
+      "gate110:OUT",
+      "gate31:A",
+      "green",
+      []
+    ],
+    [
+      "gate30:OUT",
+      "gate31:B",
+      "green",
+      []
+    ],
+    [
+      "gate130:Q",
+      "gate32:A",
+      "green",
+      []
+    ],
+    [
+      "gate99:OUT",
+      "gate32:B",
+      "green",
+      []
+    ],
+    [
+      "gate110:OUT",
+      "gate33:A",
+      "green",
+      []
+    ],
+    [
+      "gate32:OUT",
+      "gate33:B",
+      "green",
+      []
+    ],
+    [
+      "gate131:Q",
+      "gate34:A",
+      "green",
+      []
+    ],
+    [
+      "gate100:OUT",
+      "gate34:B",
+      "green",
+      []
+    ],
+    [
+      "gate26:OUT",
+      "gate35:A",
+      "green",
+      []
+    ],
+    [
+      "gate34:OUT",
+      "gate35:B",
+      "green",
+      []
+    ],
+    [
+      "ttin:RST_N",
+      "gate36:A",
+      "green",
+      []
+    ],
+    [
+      "ttin:IN0",
+      "gate36:B",
+      "green",
+      []
+    ],
+    [
+      "ttin:RST_N",
+      "gate37:A",
+      "green",
+      []
+    ],
+    [
+      "ttin:IN1",
+      "gate37:B",
+      "green",
+      []
+    ],
+    [
+      "ttin:RST_N",
+      "gate38:A",
+      "green",
+      []
+    ],
+    [
+      "ttin:IN2",
+      "gate38:B",
+      "green",
+      []
+    ],
+    [
+      "ttin:RST_N",
+      "gate39:A",
+      "green",
+      []
+    ],
+    [
+      "gate115:OUT",
+      "gate39:B",
+      "green",
+      []
+    ],
+    [
+      "gate121:Q",
+      "gate40:A",
+      "green",
+      []
+    ],
+    [
+      "gate120:Q",
+      "gate40:B",
+      "green",
+      []
+    ],
+    [
+      "gate40:OUT",
+      "gate41:IN",
+      "green",
+      []
+    ],
+    [
+      "gate125:Q",
+      "gate42:A",
+      "green",
+      []
+    ],
+    [
+      "gate124:Q",
+      "gate42:B",
+      "green",
+      []
+    ],
+    [
+      "gate42:OUT",
+      "gate43:IN",
+      "green",
+      []
+    ],
+    [
+      "gate85:OUT",
+      "gate44:A",
+      "green",
+      []
+    ],
+    [
+      "gate86:OUT",
+      "gate44:B",
+      "green",
+      []
+    ],
+    [
+      "gate40:OUT",
+      "gate45:A",
+      "green",
+      []
+    ],
+    [
+      "gate44:OUT",
+      "gate45:B",
+      "green",
+      []
+    ],
+    [
+      "gate14:OUT",
+      "gate46:A",
+      "green",
+      []
+    ],
+    [
+      "gate43:OUT",
+      "gate46:B",
+      "green",
+      []
+    ],
+    [
+      "gate126:Q",
+      "gate46:SEL",
+      "green",
+      []
+    ],
+    [
+      "gate4:OUT",
+      "gate47:A",
+      "green",
+      []
+    ],
+    [
+      "gate46:OUT",
+      "gate47:B",
+      "green",
+      []
+    ],
+    [
+      "gate90:OUT",
+      "gate48:A",
+      "green",
+      []
+    ],
+    [
+      "gate120:Q",
+      "gate48:B",
+      "green",
+      []
+    ],
+    [
+      "gate85:OUT",
+      "gate49:A",
+      "green",
+      []
+    ],
+    [
+      "gate42:OUT",
+      "gate49:B",
+      "green",
+      []
+    ],
+    [
+      "gate85:OUT",
+      "gate50:A",
+      "green",
+      []
+    ],
+    [
+      "gate48:OUT",
+      "gate50:B",
+      "green",
+      []
+    ],
+    [
+      "gate48:OUT",
+      "gate51:A",
+      "green",
+      []
+    ],
+    [
+      "gate49:OUT",
+      "gate51:B",
+      "green",
+      []
+    ],
+    [
+      "gate126:Q",
+      "gate52:A",
+      "green",
+      []
+    ],
+    [
+      "gate120:Q",
+      "gate52:B",
+      "green",
+      []
+    ],
+    [
+      "gate52:OUT",
+      "gate53:IN",
+      "green",
+      []
+    ],
+    [
+      "gate121:Q",
+      "gate54:A",
+      "green",
+      []
+    ],
+    [
+      "gate21:OUT",
+      "gate54:B",
+      "green",
+      []
+    ],
+    [
+      "gate53:OUT",
+      "gate55:A",
+      "green",
+      []
+    ],
+    [
+      "gate54:OUT",
+      "gate55:B",
+      "green",
+      []
+    ],
+    [
+      "gate45:OUT",
+      "gate56:A",
+      "green",
+      []
+    ],
+    [
+      "gate55:OUT",
+      "gate56:B",
+      "green",
+      []
+    ],
+    [
+      "gate47:OUT",
+      "gate57:A",
+      "green",
+      []
+    ],
+    [
+      "gate56:OUT",
+      "gate57:B",
+      "green",
+      []
+    ],
+    [
+      "gate51:OUT",
+      "gate58:A",
+      "green",
+      []
+    ],
+    [
+      "gate57:OUT",
+      "gate58:B",
+      "green",
+      []
+    ],
+    [
+      "gate39:OUT",
+      "gate59:A",
+      "green",
+      []
+    ],
+    [
+      "gate58:OUT",
+      "gate59:B",
+      "green",
+      []
+    ],
+    [
+      "gate21:OUT",
+      "gate60:A",
+      "green",
+      []
+    ],
+    [
+      "gate50:OUT",
+      "gate60:B",
+      "green",
+      []
+    ],
+    [
+      "gate4:OUT",
+      "gate61:A",
+      "green",
+      []
+    ],
+    [
+      "gate43:OUT",
+      "gate61:B",
+      "green",
+      []
+    ],
+    [
+      "gate49:OUT",
+      "gate62:A",
+      "green",
+      []
+    ],
+    [
+      "gate54:OUT",
+      "gate62:B",
+      "green",
+      []
+    ],
+    [
+      "gate61:OUT",
+      "gate63:A",
+      "green",
+      []
+    ],
+    [
+      "gate62:OUT",
+      "gate63:B",
+      "green",
+      []
+    ],
+    [
+      "gate60:OUT",
+      "gate64:A",
+      "green",
+      []
+    ],
+    [
+      "gate63:OUT",
+      "gate64:B",
+      "green",
+      []
+    ],
+    [
+      "gate39:OUT",
+      "gate65:A",
+      "green",
+      []
+    ],
+    [
+      "gate64:OUT",
+      "gate65:B",
+      "green",
+      []
+    ],
+    [
+      "gate40:OUT",
+      "gate66:A",
+      "green",
+      []
+    ],
+    [
+      "gate43:OUT",
+      "gate66:B",
+      "green",
+      []
+    ],
+    [
+      "gate41:OUT",
+      "gate67:A",
+      "green",
+      []
+    ],
+    [
+      "gate42:OUT",
+      "gate67:B",
+      "green",
+      []
+    ],
+    [
+      "gate85:OUT",
+      "gate68:A",
+      "green",
+      []
+    ],
+    [
+      "gate66:OUT",
+      "gate68:B",
+      "green",
+      []
+    ],
+    [
+      "gate86:OUT",
+      "gate69:A",
+      "green",
+      []
+    ],
+    [
+      "gate50:OUT",
+      "gate69:B",
+      "green",
+      []
+    ],
+    [
+      "gate68:OUT",
+      "gate70:A",
+      "green",
+      []
+    ],
+    [
+      "gate69:OUT",
+      "gate70:B",
+      "green",
+      []
+    ],
+    [
+      "gate63:OUT",
+      "gate71:A",
+      "green",
+      []
+    ],
+    [
+      "gate70:OUT",
+      "gate71:B",
+      "green",
+      []
+    ],
+    [
+      "gate39:OUT",
+      "gate72:A",
+      "green",
+      []
+    ],
+    [
+      "gate71:OUT",
+      "gate72:B",
+      "green",
+      []
+    ],
+    [
+      "gate126:Q",
+      "gate73:A",
+      "green",
+      []
+    ],
+    [
+      "gate42:OUT",
+      "gate73:B",
+      "green",
+      []
+    ],
+    [
+      "gate85:OUT",
+      "gate74:A",
+      "green",
+      []
+    ],
+    [
+      "gate3:OUT",
+      "gate74:B",
+      "green",
+      []
+    ],
+    [
+      "gate74:OUT",
+      "gate75:A",
+      "green",
+      []
+    ],
+    [
+      "gate73:OUT",
+      "gate75:B",
+      "green",
+      []
+    ],
+    [
+      "gate4:OUT",
+      "gate75:SEL",
+      "green",
+      []
+    ],
+    [
+      "gate39:OUT",
+      "gate76:A",
+      "green",
+      []
+    ],
+    [
+      "gate75:OUT",
+      "gate76:B",
+      "green",
+      []
+    ],
+    [
+      "gate85:OUT",
+      "gate77:A",
+      "green",
+      []
+    ],
+    [
+      "gate61:OUT",
+      "gate77:B",
+      "green",
+      []
+    ],
+    [
+      "gate39:OUT",
+      "gate78:A",
+      "green",
+      []
+    ],
+    [
+      "gate77:OUT",
+      "gate78:B",
+      "green",
+      []
+    ],
+    [
+      "gate67:OUT",
+      "gate79:A",
+      "green",
+      []
+    ],
+    [
+      "gate78:OUT",
+      "gate79:B",
+      "green",
+      []
+    ],
+    [
+      "gate4:OUT",
+      "gate80:A",
+      "green",
+      []
+    ],
+    [
+      "gate44:OUT",
+      "gate80:B",
+      "green",
+      []
+    ],
+    [
+      "gate15:OUT",
+      "gate81:A",
+      "green",
+      []
+    ],
+    [
+      "gate50:OUT",
+      "gate81:B",
+      "green",
+      []
+    ],
+    [
+      "gate68:OUT",
+      "gate82:A",
+      "green",
+      []
+    ],
+    [
+      "gate81:OUT",
+      "gate82:B",
+      "green",
+      []
+    ],
+    [
+      "gate80:OUT",
+      "gate83:A",
+      "green",
+      []
+    ],
+    [
+      "gate82:OUT",
+      "gate83:B",
+      "green",
+      []
+    ],
+    [
+      "gate39:OUT",
+      "gate84:A",
+      "green",
+      []
+    ],
+    [
+      "gate83:OUT",
+      "gate84:B",
+      "green",
+      []
+    ],
+    [
+      "gate126:Q",
+      "gate85:IN",
+      "green",
+      []
+    ],
+    [
+      "gate125:Q",
+      "gate86:IN",
+      "green",
+      []
+    ],
+    [
+      "gate124:Q",
+      "gate87:IN",
+      "green",
+      []
+    ],
+    [
+      "gate123:Q",
+      "gate88:IN",
+      "green",
+      []
+    ],
+    [
+      "gate122:Q",
+      "gate89:IN",
+      "green",
+      []
+    ],
+    [
+      "gate121:Q",
+      "gate90:IN",
+      "green",
+      []
+    ],
+    [
+      "gate120:Q",
+      "gate91:IN",
+      "green",
+      []
+    ],
+    [
+      "gate127:Q",
+      "gate92:IN",
+      "green",
+      []
+    ],
+    [
+      "gate132:Q",
+      "gate93:A",
+      "green",
+      []
+    ],
+    [
+      "ttin:RST_N",
+      "gate93:B",
+      "green",
+      []
+    ],
+    [
+      "ttin:RST_N",
+      "gate94:A",
+      "green",
+      []
+    ],
+    [
+      "gate133:Q",
+      "gate94:B",
+      "green",
+      []
+    ],
+    [
+      "ttin:RST_N",
+      "gate95:A",
+      "green",
+      []
+    ],
+    [
+      "gate134:Q",
+      "gate95:B",
+      "green",
+      []
+    ],
+    [
+      "gate117:Q",
+      "gate96:A",
+      "green",
+      []
+    ],
+    [
+      "ttin:RST_N",
+      "gate96:B",
+      "green",
+      []
+    ],
+    [
+      "gate118:Q",
+      "gate97:A",
+      "green",
+      []
+    ],
+    [
+      "ttin:RST_N",
+      "gate97:B",
+      "green",
+      []
+    ],
+    [
+      "gate127:Q",
+      "gate98:A",
+      "green",
+      []
+    ],
+    [
+      "gate128:Q",
+      "gate98:B",
+      "green",
+      []
+    ],
+    [
+      "gate129:Q",
+      "gate99:A",
+      "green",
+      []
+    ],
+    [
+      "gate98:OUT",
+      "gate99:B",
+      "green",
+      []
+    ],
+    [
+      "gate130:Q",
+      "gate100:A",
+      "green",
+      []
+    ],
+    [
+      "gate99:OUT",
+      "gate100:B",
+      "green",
+      []
+    ],
+    [
+      "gate131:Q",
+      "gate101:A",
+      "green",
+      []
+    ],
+    [
+      "gate119:Q",
+      "gate101:B",
+      "green",
+      []
+    ],
+    [
+      "gate100:OUT",
+      "gate102:A",
+      "green",
+      []
+    ],
+    [
+      "gate101:OUT",
+      "gate102:B",
+      "green",
+      []
+    ],
+    [
+      "gate102:OUT",
+      "gate103:IN",
+      "green",
+      []
+    ],
+    [
+      "gate122:Q",
+      "gate104:A",
+      "green",
+      []
+    ],
+    [
+      "gate102:OUT",
+      "gate104:B",
+      "green",
+      []
+    ],
+    [
+      "gate104:OUT",
+      "gate105:IN",
+      "green",
+      []
+    ],
+    [
+      "gate122:Q",
+      "gate106:A",
+      "green",
+      []
+    ],
+    [
+      "gate102:OUT",
+      "gate106:B",
+      "green",
+      []
+    ],
+    [
+      "gate91:OUT",
+      "gate107:A",
+      "green",
+      []
+    ],
+    [
+      "gate117:Q",
+      "gate107:B",
+      "green",
+      []
+    ],
+    [
+      "gate90:OUT",
+      "gate108:A",
+      "green",
+      []
+    ],
+    [
+      "gate118:Q",
+      "gate108:B",
+      "green",
+      []
+    ],
+    [
+      "ttin:RST_N",
+      "gate109:A",
+      "green",
+      []
+    ],
+    [
+      "gate107:OUT",
+      "gate109:B",
+      "green",
+      []
+    ],
+    [
+      "gate108:OUT",
+      "gate110:A",
+      "green",
+      []
+    ],
+    [
+      "gate109:OUT",
+      "gate110:B",
+      "green",
+      []
+    ],
+    [
+      "gate106:OUT",
+      "gate111:A",
+      "green",
+      []
+    ],
+    [
+      "gate110:OUT",
+      "gate111:B",
+      "green",
+      []
+    ],
+    [
+      "gate105:OUT",
+      "gate112:A",
+      "green",
+      []
+    ],
+    [
+      "gate111:OUT",
+      "gate112:B",
+      "green",
+      []
+    ],
+    [
+      "gate123:Q",
+      "gate113:A",
+      "green",
+      []
+    ],
+    [
+      "gate104:OUT",
+      "gate113:B",
+      "green",
+      []
+    ],
+    [
+      "gate123:Q",
+      "gate114:A",
+      "green",
+      []
+    ],
+    [
+      "gate122:Q",
+      "gate114:B",
+      "green",
+      []
+    ],
+    [
+      "gate88:OUT",
+      "gate115:A",
+      "green",
+      []
+    ],
+    [
+      "gate89:OUT",
+      "gate115:B",
+      "green",
+      []
+    ],
+    [
+      "gate102:OUT",
+      "gate116:A",
+      "green",
+      []
+    ],
+    [
+      "gate114:OUT",
+      "gate116:B",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate117:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate93:OUT",
+      "gate117:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate118:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate94:OUT",
+      "gate118:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate119:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate95:OUT",
+      "gate119:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate120:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate96:OUT",
+      "gate120:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate121:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate97:OUT",
+      "gate121:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate122:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate112:OUT",
+      "gate122:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate123:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate2:OUT",
+      "gate123:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate124:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate12:OUT",
+      "gate124:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate125:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate19:OUT",
+      "gate125:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate126:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate25:OUT",
+      "gate126:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate127:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate27:OUT",
+      "gate127:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate128:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate29:OUT",
+      "gate128:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate129:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate31:OUT",
+      "gate129:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate130:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate33:OUT",
+      "gate130:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate131:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate35:OUT",
+      "gate131:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate132:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate36:OUT",
+      "gate132:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate133:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate37:OUT",
+      "gate133:D",
+      "green",
+      []
+    ],
+    [
+      "ttin:CLK",
+      "gate134:CLK",
+      "blue",
+      []
+    ],
+    [
+      "gate38:OUT",
+      "gate134:D",
+      "green",
+      []
+    ],
+    [
+      "gate59:OUT",
+      "ttout:OUT0",
+      "green",
+      []
+    ],
+    [
+      "gate65:OUT",
+      "ttout:OUT1",
+      "green",
+      []
+    ],
+    [
+      "gate72:OUT",
+      "ttout:OUT2",
+      "green",
+      []
+    ],
+    [
+      "gate76:OUT",
+      "ttout:OUT3",
+      "green",
+      []
+    ],
+    [
+      "gate79:OUT",
+      "ttout:OUT4",
+      "green",
+      []
+    ],
+    [
+      "gate78:OUT",
+      "ttout:OUT5",
+      "green",
+      []
+    ],
+    [
+      "gate84:OUT",
+      "ttout:OUT6",
+      "green",
+      []
+    ],
+    [
+      "pwr2:GND",
+      "ttout:OUT7",
+      "green",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

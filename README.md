@@ -45,7 +45,11 @@ On a Tiny Tapeout demo board, select this design after it has been manufactured,
 
 The generated layout contains one AND standard cell and seven buffer/delay cells, excluding filler and tap cells. The build reports 0.508% utilisation and 790 µm of wire length.
 
-![Generated GlobalFoundries 180 nm chip layout in the 3D viewer](docs/4ef3194fc3a98077.jpeg)
+![Top-down close-up of the AND standard cell, with filler cells and top-level routing hidden](docs/1bbcbb531df4ad6d.jpeg)
+
+The close-up isolates the `gf180mcu_fd_sc_mcu7t5v0__and2_1` cell. Blue metal connections, pink polysilicon, and the underlying device regions are visible. Filler cells and top-level routing are hidden to expose the gate structure.
+
+[Explore the full layout in 3D](https://gds-viewer.tinytapeout.com/?model=https://realwarrenlee.github.io/tiny-tapeout-and-gate/tinytapeout.oas&pdk=gf180mcuD).
 
 ## Validation and submission
 
@@ -65,4 +69,4 @@ To rebuild a changed circuit, save it in Wokwi and run **Actions → gds → Run
 
 ## License
 
-[Apache License 2.0](LICENSE).
+Project-specific circuit and documentation contributions are licensed under the [MIT License](LICENSE). Inherited files from the [Tiny Tapeout GF Wokwi template](https://github.com/TinyTapeout/ttgf-wokwi-template) retain their Apache-2.0 license; its text is preserved in [LICENSE-APACHE](LICENSE-APACHE).

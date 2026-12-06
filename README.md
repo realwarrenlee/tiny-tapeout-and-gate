@@ -47,13 +47,19 @@ The generated layout contains one AND standard cell and seven buffer/delay cells
 
 ### Full tile and routing
 
+All layout screenshots below are uncropped captures at their original **1172 × 581** resolution, including the viewer labels and key instructions. Click an image to open its full-size file.
+
 The complete tile, viewed from above with filler cells hidden. The horizontal and vertical metal grid spans the tile; the functional logic occupies a small area near the top.
 
-![Full chip tile from above, with routing visible and filler cells hidden](docs/ba023a583cb80b61.jpeg)
+[![Full chip tile from above, with routing visible and filler cells hidden](docs/0a7f9cb1b1cb24bd.jpeg)](docs/0a7f9cb1b1cb24bd.jpeg)
+
+The same full tile in perspective, with filler cells hidden so the routing grid remains visible.
+
+[![Full chip tile and routing in perspective](docs/f918d3a5e604631d.jpeg)](docs/f918d3a5e604631d.jpeg)
 
 ### AND cell: top view
 
-![Top-down close-up of the AND standard cell, with filler cells and top-level routing hidden](docs/1bbcbb531df4ad6d.jpeg)
+[![Top-down close-up of the AND standard cell, with filler cells and top-level routing hidden](docs/04101daab560e4f1.jpeg)](docs/04101daab560e4f1.jpeg)
 
 The close-up isolates the `gf180mcu_fd_sc_mcu7t5v0__and2_1` cell. Blue metal connections, pink polysilicon, and the underlying device regions are visible. Filler cells and top-level routing are hidden to expose the gate structure.
 
@@ -61,7 +67,7 @@ The close-up isolates the `gf180mcu_fd_sc_mcu7t5v0__and2_1` cell. Blue metal con
 
 A second angle makes the stacked layers and connections easier to distinguish. This is a rendered layout view, not a microscope image.
 
-![Perspective close-up of the AND standard cell showing its stacked layers](docs/52d6e36d9aa3593b.jpeg)
+[![Perspective close-up of the AND standard cell showing its stacked layers](docs/00dd6833971c11a2.jpeg)](docs/00dd6833971c11a2.jpeg)
 
 [Explore the full layout in 3D](https://gds-viewer.tinytapeout.com/?model=https://realwarrenlee.github.io/tiny-tapeout-and-gate/tinytapeout.oas&pdk=gf180mcuD).
 

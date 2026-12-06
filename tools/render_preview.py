@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Warren Lee
+# SPDX-License-Identifier: Apache-2.0
 """Render checked RTL samples: pip install Pillow; python tools/render_preview.py."""
 import json
 from pathlib import Path

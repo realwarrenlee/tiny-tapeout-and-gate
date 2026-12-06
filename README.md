@@ -90,4 +90,4 @@ To rebuild a changed circuit, update the Verilog, run the tests, push to **main*
 
 ## License
 
-Project-specific circuit and documentation contributions are licensed under the [MIT License](LICENSE). Inherited Tiny Tapeout template files retain their Apache-2.0 license; its text is preserved in [LICENSE-APACHE](LICENSE-APACHE).
+This project's source code, tests, tools and documentation are licensed under the [Apache License 2.0](LICENSE-APACHE). Inherited Tiny Tapeout template files retain their Apache-2.0 license.

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Warren Lee
+# SPDX-License-Identifier: Apache-2.0
 import cocotb
 import json
 from pathlib import Path

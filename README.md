@@ -65,7 +65,9 @@ For automated verification, use a checkout path without spaces. Install Icarus V
 
 The GF180 GDS workflow fetches the saved circuit from the Wokwi project ID in `info.yaml` and builds it into a **1×1 tile**. The generated top module is `tt_um_wokwi_482647048576742401`.
 
-The Wokwi revision's GDS build and precheck are pending. Layout images and results must come from this revision's build.
+![Generated GF180 word-player tile layout from the Wokwi circuit](docs/word-player-layout.png)
+
+The full tile rendered by the [Wokwi-based GDS build](https://github.com/realwarrenlee/tiny-tapeout-word-player/actions/runs/47630555294), including filler and support cells. This is generated chip-layout artwork, not a microscope image. The GDS build and viewer passed; the linked run records the precheck result. Check Actions for the latest main-branch revision.
 
 [Explore the layout in 3D](https://gds-viewer.tinytapeout.com/?model=https://realwarrenlee.github.io/tiny-tapeout-word-player/tinytapeout.oas&pdk=gf180mcuD).
 
@@ -73,8 +75,8 @@ The Wokwi revision's GDS build and precheck are pending. Layout images and resul
 
 - Wokwi simulation: starts without electrical-rule warnings.
 - Wokwi-export simulation: **2 tests passed**, covering all four words, both speeds, letter and word gaps, repetition, reset, input changes, and unused I/O.
-- GDS build, Tiny Tapeout precheck and viewer: pending for the Wokwi revision; check the latest main-branch run in Actions.
-- 1×1 tile fit and the local notes' 1,000-transistor target: unverified for the Wokwi revision; standard-cell counts are not transistor counts.
+- Wokwi-based GDS build and viewer: **passed**, with the generated layout shown above. Precheck results and the latest main-branch status are recorded in Actions.
+- 1×1 tile: built successfully. The local notes' 1,000-transistor target remains unverified; standard-cell counts are not transistor counts.
 - Physical-board testing: not performed.
 - Manufacturing submission: not performed.
 

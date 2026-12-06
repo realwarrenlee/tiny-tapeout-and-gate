@@ -24,26 +24,6 @@ with (BUILD / "wokwi-synthesis.log").open("w") as log:
 module = json.loads((BUILD / "wokwi-netlist.json").read_text())["modules"]["tt_um_realwarrenlee_word_player"]
 
 interface = ROOT / "wokwi/interface.json"
-if not interface.exists():
-    diagram = json.loads((BUILD / "template-diagram.json").read_text())
-    diagram["author"] = "Warren Lee"
-    diagram["parts"] = [p for p in diagram["parts"] if p["id"] != "and1"]
-    diagram["connections"] = [c for c in diagram["connections"]
-        if not any(p.startswith("and1:") for p in c[:2])
-        and not all(p.startswith(("ttin:IN", "ttout:OUT")) for p in c[:2])]
-    for part in diagram["parts"]:
-        if part["id"] == "clock1":
-            part["attrs"]["frequency"] = "256"
-        if part["id"] == "text1":
-            part["attrs"]["text"] = "SW2 SW1: 00 HELLO | 01 HOPE | 10 COOL | 11 SOUL\nSW3: OFF normal, ON fast | SW4-8 unused"
-            part["top"] = 80
-        if part["id"] == "text2":
-            part["attrs"]["text"] = "Automatic clock / manual Step"
-        if part["id"] == "text3":
-            part["attrs"]["text"] = "TINY WORD PLAYER\n1. Press Play, then tap RESET"
-        if part["id"] == "text5":
-            part["attrs"]["text"] = "One letter at a time; words repeat"
-    interface.write_text(json.dumps(diagram, indent=2) + "\n")
 diagram = json.loads(interface.read_text())
 
 # Each supported Wokwi part maps directly to a Yosys primitive.
@@ -69,7 +49,8 @@ for index, cell in enumerate(cells):
     part_type, pins = parts[cell["type"]]
     part_id = f"gate{index}"
     diagram["parts"].append({"type": part_type, "id": part_id,
-        "left": (index % 12) * 153.6, "top": 250 + (index // 12) * 124.8, "attrs": {}})
+        "left": round((index % 12) * 153.6, 2),
+        "top": round(250 + (index // 12) * 124.8, 2), "attrs": {}})
     for port, bits in cell["connections"].items():
         assert len(bits) == 1
         pin = f"{part_id}:{pins[port]}"

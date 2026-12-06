@@ -22,7 +22,10 @@ for local, endpoint in files.items():
     path = root / local
     if args.check:
         saved = path.read_text()
-        matches = json.loads(saved) == json.loads(text) if endpoint.endswith("json") else saved == text
+        # Wokwi and Python serialize fractional canvas positions differently.
+        def diagram_json(value):
+            return json.loads(value, parse_float=lambda n: round(float(n), 6))
+        matches = diagram_json(saved) == diagram_json(text) if endpoint.endswith("json") else saved == text
         if not matches:
             raise SystemExit(f"Saved Wokwi circuit differs from {local}; run tools/fetch_wokwi.py and retest.")
     else:

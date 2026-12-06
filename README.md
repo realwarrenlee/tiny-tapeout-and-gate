@@ -1,91 +1,79 @@
-# Tiny Tapeout AND Gate
+# Tiny Tapeout Word Player
 
-A two-input AND gate designed in Wokwi and built for the **Tiny Tapeout GF 26f** shuttle using the GlobalFoundries 180 nm process. The main output turns on only when both inputs are high.
+A small Verilog circuit for the **Tiny Tapeout GF 26f** shuttle using the GlobalFoundries 180 nm process. Choose **HELLO**, **HOPE**, **COOL**, or **SOUL** with two switches and watch the word play one letter at a time on the existing seven-segment display.
 
-[Simulate the circuit](https://wokwi.com/projects/482634239650811905) · [Build and precheck results](https://github.com/realwarrenlee/tiny-tapeout-and-gate/actions/runs/47613366576) · [Project datasheet](docs/info.md)
+[Source circuit](src/project.v) · [Build and precheck results](https://github.com/realwarrenlee/tiny-tapeout-and-gate/actions) · [Project datasheet](docs/info.md)
 
 ## Circuit
 
-DIP switches 1 and 2 feed the AND gate through the Tiny Tapeout input block. Its output connects to OUT0, which drives the top segment of the display. The image shows both inputs high and the top segment lit.
+DIP switches 1 and 2 select the word. Switch 3 selects normal or fast playback. A small clock divider advances the letter position, and a lookup table lights the appropriate display segments. The words repeat automatically; changing the selection restarts at the first letter.
 
-![Wokwi AND gate circuit with both inputs high](docs/42135c613bdc07bd.jpeg)
+A short blank separates every letter, including the two Ls in HELLO and the two Os in COOL. An extra blank slot separates repetitions. The display shows one character at a time, not a whole word at once. O looks like 0, and S looks like 5.
+
+At a **256 Hz project clock**, normal playback lights each letter for **375 ms**, followed by **125 ms blank**. The last letter is followed by **625 ms blank** before the word repeats. Fast playback halves these times. No external components are required.
 
 ## Pinout
 
 | Pin | Function |
 | --- | --- |
-| ui[0] | Input A, DIP switch 1 |
-| ui[1] | Input B, DIP switch 2 |
-| uo[0] | A AND B, top display segment |
-| ui[4]–ui[7] | Pass-through inputs retained from the workshop template |
-| uo[4]–uo[7] | Mirror the corresponding inputs 4–7 |
-| ui[2]–ui[3], uo[1]–uo[3] | Unused |
+| ui[0] | Message bit 0, DIP switch 1 |
+| ui[1] | Message bit 1, DIP switch 2 |
+| ui[2] | Speed, DIP switch 3: OFF = normal, ON = fast |
+| ui[3]–ui[7] | Unused; ignored |
+| uo[0]–uo[6] | Display segments a, b, c, d, e, f, g; high = lit |
+| uo[7] | Decimal point, always off |
+| uio[0]–uio[7] | Unused; output enables held low |
+| clk | External project clock, 256 Hz |
+| rst_n | Active-low reset; blanks the display while held, then restarts playback |
 
-This is a combinational design: it does not use the clock or reset.
+The reset and clock are separate from the eight input switches. Inputs are synchronized through two flip-flop stages. Switches are not debounced; playback settles after the final selection settles.
 
 ## Truth table
 
-| A | B | OUT0 |
+| Switch 2 / ui[1] | Switch 1 / ui[0] | Repeating sequence |
 | --- | --- | --- |
-| 0 | 0 | 0 |
-| 0 | 1 | 0 |
-| 1 | 0 | 0 |
-| 1 | 1 | 1 |
+| OFF | OFF | H → E → L → L → O → pause |
+| OFF | ON | H → O → P → E → pause |
+| ON | OFF | C → O → O → L → pause |
+| ON | ON | S → O → U → L → pause |
+
+Switch 3 controls speed independently of this table.
 
 ## Try it
 
-1. Open the [Wokwi project](https://wokwi.com/projects/482634239650811905) and press **Play**.
-2. Toggle DIP switches **1** and **2** through all four input combinations. You can select the switch block and use the number keys.
-3. Compare the top display segment with the truth table. It should light only for **11**.
-4. Switches 5–8 demonstrate the template's pass-through connections to outputs 4–7.
+1. Run the simulation from a checkout whose path has no spaces. Install Icarus Verilog, GNU Make, Python and `pip install -r test/requirements.txt`, then run `make -C test`.
+2. The tests exercise every word at both speeds, checking every output cycle across two repetitions, including blanks and wraparound. They also check selection changes, reset, speed changes and unused pins.
+3. On a demo board containing this manufactured design, select the project using Tiny Tapeout Commander, set its project clock to **256 Hz**, and enable manual DIP-switch inputs.
+4. Turn switches 1–3 off and press project reset. Expect **HELLO**.
+5. Try all four rows above, then toggle switch 3 to double the playback speed. Leave switches 4–8 off for simplicity.
 
-On a Tiny Tapeout demo board, select this design after it has been manufactured, then apply the same inputs and check output 0.
+With manual clock stepping, a normal-speed character slot takes 128 pulses; fast takes 64. If playback is too fast or too slow, check the project clock. The old AND-gate Wokwi link is not a simulation of this Verilog design.
 
 ## Chip layout
 
-The generated layout contains one AND standard cell and seven buffer/delay cells, excluding filler and tap cells. The build reports 0.508% utilisation and 790 µm of wire length.
+This revision replaces the original Wokwi AND gate with Verilog. The GF180 GDS workflow is retained; `info.yaml` now specifies the Verilog top module and source file instead of a Wokwi project ID.
 
-### Full tile and routing
-
-All layout screenshots below are uncropped captures at their original **1172 × 581** resolution, including the viewer labels and key instructions. Click an image to open its full-size file.
-
-The complete tile, viewed from above with filler cells hidden. The horizontal and vertical metal grid spans the tile; the functional logic occupies a small area near the top.
-
-[![Full chip tile from above, with routing visible and filler cells hidden](docs/0a7f9cb1b1cb24bd.jpeg)](docs/0a7f9cb1b1cb24bd.jpeg)
-
-The same full tile in perspective, with filler cells hidden so the routing grid remains visible.
-
-[![Full chip tile and routing in perspective](docs/f918d3a5e604631d.jpeg)](docs/f918d3a5e604631d.jpeg)
-
-### AND cell: top view
-
-[![Top-down close-up of the AND standard cell, with filler cells and top-level routing hidden](docs/04101daab560e4f1.jpeg)](docs/04101daab560e4f1.jpeg)
-
-The close-up isolates the `gf180mcu_fd_sc_mcu7t5v0__and2_1` cell. Blue metal connections, pink polysilicon, and the underlying device regions are visible. Filler cells and top-level routing are hidden to expose the gate structure.
-
-### AND cell: perspective view
-
-A second angle makes the stacked layers and connections easier to distinguish. This is a rendered layout view, not a microscope image.
-
-[![Perspective close-up of the AND standard cell showing its stacked layers](docs/00dd6833971c11a2.jpeg)](docs/00dd6833971c11a2.jpeg)
-
-[Explore the full layout in 3D](https://gds-viewer.tinytapeout.com/?model=https://realwarrenlee.github.io/tiny-tapeout-and-gate/tinytapeout.oas&pdk=gf180mcuD).
+No word-player layout measurements or screenshots are available yet. The old AND-cell images and build metrics describe the previous circuit and are not evidence for this revision. Inspect the new build's 3D viewer after GDS generation and precheck succeed.
 
 ## Validation and submission
 
-- All four AND truth-table cases were verified in Wokwi.
-- The GDS build and viewer generation passed.
-- All **13 Tiny Tapeout prechecks** passed for commit [48054d1](https://github.com/realwarrenlee/tiny-tapeout-and-gate/commit/48054d10668960bc85a23a6fb071a6335aec1dc0).
-- Manufacturing submission is pending the workshop coupon and final submission.
+- RTL simulation: **2 tests passed**, covering all four words, both speeds, letter and word gaps, repetition, reset, input changes, and unused I/O.
+- New GDS build and Tiny Tapeout precheck: pending.
+- 1×1 tile fit and the local notes' 1,000-transistor target: unverified. Generic synthesis cells are not a mapped transistor count.
+- Physical-board testing: not performed.
+- Manufacturing submission: not performed. The previous AND-gate build and precheck results do not validate this revision.
+
+The supplied workshop guide describes a Wokwi submission. This upgrade uses Verilog; confirm the workshop accepts that route before submitting the revision. A passing GitHub build is separate from manufacturing submission. After the new GDS build and precheck pass, inspect its layout and submit the intended revision through the Tiny Tapeout portal on **TTGF26f**.
 
 ## Repository
 
-- [info.yaml](info.yaml): project metadata and pin labels.
+- [info.yaml](info.yaml): project metadata, 256 Hz clock and pin labels.
 - [docs/info.md](docs/info.md): circuit operation and test instructions.
-- [.github/workflows](.github/workflows): layout and documentation builds.
-- [src](src): template source files; the build fetches the circuit netlist from the Wokwi project specified in info.yaml.
+- [.github/workflows](.github/workflows): RTL tests, layout, precheck, viewer and documentation builds.
+- [src/project.v](src/project.v): synchronizers, playback counter and segment lookup.
+- [test/test.py](test/test.py): cycle-by-cycle functional regression.
 
-To rebuild a changed circuit, save it in Wokwi and run **Actions → gds → Run workflow**. After the build and precheck pass, submit the new revision through the Tiny Tapeout portal.
+To rebuild a changed circuit, update the Verilog, run the tests, push the revision, and check **Actions → gds**. After GDS and precheck pass, submit a new revision through the portal. Editing the old Wokwi project no longer changes this design.
 
 ## License
 

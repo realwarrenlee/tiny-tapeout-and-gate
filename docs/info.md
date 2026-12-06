@@ -1,22 +1,26 @@
 ## How it works
 
-This combinational circuit computes uo[0] = ui[0] AND ui[1]. Inputs A and B are ui[0] and ui[1]. The output is high only when both inputs are high.
+A clocked Verilog word player shows HELLO, HOPE, COOL or SOUL one character at a time on the demo board's seven-segment display. DIP switches 1 and 2 select the word; switch 3 selects normal or fast playback. Switches 4–8 are ignored.
 
-The workshop template pass-through connections are retained: uo[4] through uo[7] mirror ui[4] through ui[7]. Inputs ui[2] and ui[3] are unused. Outputs uo[1] through uo[3] have no connected logic in the Wokwi circuit and are unused. Clock and reset are not used.
+| ui[1] (switch 2) | ui[0] (switch 1) | Word |
+| --- | --- | --- |
+| 0 | 0 | HELLO |
+| 0 | 1 | HOPE |
+| 1 | 0 | COOL |
+| 1 | 1 | SOUL |
+
+The project clock must be **256 Hz** for the documented timing. At normal speed, a letter is lit for 96 clock cycles (375 ms) and blank for 32 cycles (125 ms). Fast mode halves these periods. A full blank character slot follows each word, so the pause after the last letter is 625 ms normally or 312.5 ms in fast mode. Words repeat continuously.
+
+Outputs 0–6 drive segments a–g, active high. Output 7 (decimal point) stays low. O uses the same segments as 0, and S the same segments as 5. Unused bidirectional outputs and their enables stay low. Reset is synchronous active low for the state registers; the display is blank while rst_n is low. Hold reset for at least one rising clock edge. After reset is released, the selected word starts once the switch synchronizers settle.
+
+Changing the message restarts at its first letter after synchronization (three rising edges for a stable new input). Speed changes take effect without restarting. Physical switch bounce can briefly select another word; playback restarts and settles with the final switch setting.
 
 ## How to test
 
-In Wokwi, start the simulation. DIP switches 1 and 2 control A and B; the top display segment shows the AND output.
+Install Icarus Verilog, GNU Make and the packages in test/requirements.txt. From a checkout path without spaces, run `make -C test`. The tests check every output cycle of two repetitions for each word at both speeds, plus mid-playback selection changes, reset, speed changes, ignored inputs and safe unused I/O.
 
-| A | B | uo[0] |
-|---|---|-------|
-| 0 | 0 | 0 |
-| 0 | 1 | 0 |
-| 1 | 0 | 0 |
-| 1 | 1 | 1 |
-
-On the Tiny Tapeout demo board, select this project and apply the same input combinations. Compare output 0 with the table. Inputs 4 through 7 should appear unchanged on outputs 4 through 7.
+On hardware containing this design, select the project in Commander, set the project clock to **256 Hz**, and configure manual switch inputs. Start with switches 1–3 off, reset the project, and verify HELLO. Try every message selection in the table, then turn switch 3 on and verify twice-speed playback. Confirm the repeated letters in HELLO and COOL have visible blank gaps. Switches 4–8 must have no effect.
 
 ## External hardware
 
-No additional hardware is required beyond the Tiny Tapeout demo board and its input switches and output indicators.
+None beyond the compatible Tiny Tapeout demo board, its switches and seven-segment display. This Verilog revision is not implemented in the original AND-gate Wokwi project. Manufacturing requires a successful new GDS build, precheck and separate portal submission.

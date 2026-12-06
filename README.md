@@ -8,6 +8,10 @@ A small Verilog circuit for the **Tiny Tapeout GF 26f** shuttle using the Global
 
 DIP switches 1 and 2 select the word. Switch 3 selects normal or fast playback. A small clock divider advances the letter position, and a lookup table lights the appropriate display segments. The words repeat automatically; changing the selection restarts at the first letter.
 
+![Tiny Tapeout ETR demo board with input switches, clock and reset buttons, and seven-segment display](docs/demo-board.png)
+
+Demo-board reference supplied by the user: the input switches are on the left, and the single seven-segment display is on the right. The pictured breakout is labelled SKY130; this project's target is GF180. This board rendering illustrates the controls and display, rather than a manufactured or tested word-player chip.
+
 A short blank separates every letter, including the two Ls in HELLO and the two Os in COOL. An extra blank slot separates repetitions. The display shows one character at a time, not a whole word at once. O looks like 0, and S looks like 5.
 
 ![RTL simulation showing HELLO, HOPE, COOL and SOUL letter by letter](docs/word-player.gif)

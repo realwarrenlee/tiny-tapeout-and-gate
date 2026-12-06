@@ -51,7 +51,7 @@ Switch 3 controls speed independently of this table.
 
 ## Try it
 
-1. Open the [Wokwi project](https://wokwi.com/projects/482647048576742401), press **Play**, then tap **RESET**. The clock generator is already set to 256 Hz.
+1. Open the [Wokwi project](https://wokwi.com/projects/482647048576742401), press **Play**, then tap **RESET**. The clock generator is already set to 256 Hz, with automatic clocking selected. Move the clock slide switch to the other position to use the manual Step button.
 2. Try all four switch selections in the table above. Toggle switch 3 to change speed. Check that the repeated letters in HELLO and COOL have visible gaps.
 3. On a demo board containing this manufactured design, select the project using Tiny Tapeout Commander, set its project clock to **256 Hz**, and enable manual DIP-switch inputs.
 4. Turn switches 1–3 off and press project reset. Expect **HELLO**.

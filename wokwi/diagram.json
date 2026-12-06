@@ -49,7 +49,7 @@
       "top": -370,
       "left": -35.3,
       "attrs": {
-        "value": "1"
+        "value": "0"
       }
     },
     {
@@ -163,91 +163,91 @@
     {
       "type": "wokwi-gate-or-2",
       "id": "gate0",
-      "left": 0.0,
-      "top": 250.0,
+      "left": 0,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate1",
       "left": 153.6,
-      "top": 250.0,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate2",
       "left": 307.2,
-      "top": 250.0,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-or-2",
       "id": "gate3",
       "left": 460.79999999999995,
-      "top": 250.0,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate4",
       "left": 614.4,
-      "top": 250.0,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-or-2",
       "id": "gate5",
-      "left": 768.0,
-      "top": 250.0,
+      "left": 768,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-xor-2",
       "id": "gate6",
       "left": 921.5999999999999,
-      "top": 250.0,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-or-2",
       "id": "gate7",
       "left": 1075.2,
-      "top": 250.0,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate8",
       "left": 1228.8,
-      "top": 250.0,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-or-2",
       "id": "gate9",
       "left": 1382.3999999999999,
-      "top": 250.0,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-or-2",
       "id": "gate10",
-      "left": 1536.0,
-      "top": 250.0,
+      "left": 1536,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate11",
       "left": 1689.6,
-      "top": 250.0,
+      "top": 250,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate12",
-      "left": 0.0,
+      "left": 0,
       "top": 374.8,
       "attrs": {}
     },
@@ -282,7 +282,7 @@
     {
       "type": "wokwi-gate-and-2",
       "id": "gate17",
-      "left": 768.0,
+      "left": 768,
       "top": 374.8,
       "attrs": {}
     },
@@ -317,7 +317,7 @@
     {
       "type": "wokwi-gate-xor-2",
       "id": "gate22",
-      "left": 1536.0,
+      "left": 1536,
       "top": 374.8,
       "attrs": {}
     },
@@ -331,7 +331,7 @@
     {
       "type": "wokwi-gate-or-2",
       "id": "gate24",
-      "left": 0.0,
+      "left": 0,
       "top": 499.6,
       "attrs": {}
     },
@@ -366,7 +366,7 @@
     {
       "type": "wokwi-gate-and-2",
       "id": "gate29",
-      "left": 768.0,
+      "left": 768,
       "top": 499.6,
       "attrs": {}
     },
@@ -401,7 +401,7 @@
     {
       "type": "wokwi-gate-xor-2",
       "id": "gate34",
-      "left": 1536.0,
+      "left": 1536,
       "top": 499.6,
       "attrs": {}
     },
@@ -415,7 +415,7 @@
     {
       "type": "wokwi-gate-and-2",
       "id": "gate36",
-      "left": 0.0,
+      "left": 0,
       "top": 624.4,
       "attrs": {}
     },
@@ -450,7 +450,7 @@
     {
       "type": "wokwi-gate-not",
       "id": "gate41",
-      "left": 768.0,
+      "left": 768,
       "top": 624.4,
       "attrs": {}
     },
@@ -485,7 +485,7 @@
     {
       "type": "wokwi-mux-2",
       "id": "gate46",
-      "left": 1536.0,
+      "left": 1536,
       "top": 624.4,
       "attrs": {}
     },
@@ -499,7 +499,7 @@
     {
       "type": "wokwi-gate-and-2",
       "id": "gate48",
-      "left": 0.0,
+      "left": 0,
       "top": 749.2,
       "attrs": {}
     },
@@ -534,7 +534,7 @@
     {
       "type": "wokwi-gate-not",
       "id": "gate53",
-      "left": 768.0,
+      "left": 768,
       "top": 749.2,
       "attrs": {}
     },
@@ -569,7 +569,7 @@
     {
       "type": "wokwi-gate-or-2",
       "id": "gate58",
-      "left": 1536.0,
+      "left": 1536,
       "top": 749.2,
       "attrs": {}
     },
@@ -583,91 +583,91 @@
     {
       "type": "wokwi-gate-and-2",
       "id": "gate60",
-      "left": 0.0,
-      "top": 874.0,
+      "left": 0,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate61",
       "left": 153.6,
-      "top": 874.0,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate62",
       "left": 307.2,
-      "top": 874.0,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-or-2",
       "id": "gate63",
       "left": 460.79999999999995,
-      "top": 874.0,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-or-2",
       "id": "gate64",
       "left": 614.4,
-      "top": 874.0,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate65",
-      "left": 768.0,
-      "top": 874.0,
+      "left": 768,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate66",
       "left": 921.5999999999999,
-      "top": 874.0,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-or-2",
       "id": "gate67",
       "left": 1075.2,
-      "top": 874.0,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate68",
       "left": 1228.8,
-      "top": 874.0,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate69",
       "left": 1382.3999999999999,
-      "top": 874.0,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-or-2",
       "id": "gate70",
-      "left": 1536.0,
-      "top": 874.0,
+      "left": 1536,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-or-2",
       "id": "gate71",
       "left": 1689.6,
-      "top": 874.0,
+      "top": 874,
       "attrs": {}
     },
     {
       "type": "wokwi-gate-and-2",
       "id": "gate72",
-      "left": 0.0,
+      "left": 0,
       "top": 998.8,
       "attrs": {}
     },
@@ -702,7 +702,7 @@
     {
       "type": "wokwi-gate-or-2",
       "id": "gate77",
-      "left": 768.0,
+      "left": 768,
       "top": 998.8,
       "attrs": {}
     },
@@ -737,7 +737,7 @@
     {
       "type": "wokwi-gate-or-2",
       "id": "gate82",
-      "left": 1536.0,
+      "left": 1536,
       "top": 998.8,
       "attrs": {}
     },
@@ -751,7 +751,7 @@
     {
       "type": "wokwi-gate-and-2",
       "id": "gate84",
-      "left": 0.0,
+      "left": 0,
       "top": 1123.6,
       "attrs": {}
     },
@@ -786,7 +786,7 @@
     {
       "type": "wokwi-gate-not",
       "id": "gate89",
-      "left": 768.0,
+      "left": 768,
       "top": 1123.6,
       "attrs": {}
     },
@@ -821,7 +821,7 @@
     {
       "type": "wokwi-gate-and-2",
       "id": "gate94",
-      "left": 1536.0,
+      "left": 1536,
       "top": 1123.6,
       "attrs": {}
     },
@@ -835,7 +835,7 @@
     {
       "type": "wokwi-gate-and-2",
       "id": "gate96",
-      "left": 0.0,
+      "left": 0,
       "top": 1248.4,
       "attrs": {}
     },
@@ -870,7 +870,7 @@
     {
       "type": "wokwi-gate-or-2",
       "id": "gate101",
-      "left": 768.0,
+      "left": 768,
       "top": 1248.4,
       "attrs": {}
     },
@@ -905,7 +905,7 @@
     {
       "type": "wokwi-gate-or-2",
       "id": "gate106",
-      "left": 1536.0,
+      "left": 1536,
       "top": 1248.4,
       "attrs": {}
     },
@@ -919,7 +919,7 @@
     {
       "type": "wokwi-gate-xor-2",
       "id": "gate108",
-      "left": 0.0,
+      "left": 0,
       "top": 1373.2,
       "attrs": {}
     },
@@ -954,7 +954,7 @@
     {
       "type": "wokwi-gate-or-2",
       "id": "gate113",
-      "left": 768.0,
+      "left": 768,
       "top": 1373.2,
       "attrs": {}
     },
@@ -989,7 +989,7 @@
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate118",
-      "left": 1536.0,
+      "left": 1536,
       "top": 1373.2,
       "attrs": {}
     },
@@ -1003,91 +1003,91 @@
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate120",
-      "left": 0.0,
-      "top": 1498.0,
+      "left": 0,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate121",
       "left": 153.6,
-      "top": 1498.0,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate122",
       "left": 307.2,
-      "top": 1498.0,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate123",
       "left": 460.79999999999995,
-      "top": 1498.0,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate124",
       "left": 614.4,
-      "top": 1498.0,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate125",
-      "left": 768.0,
-      "top": 1498.0,
+      "left": 768,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate126",
       "left": 921.5999999999999,
-      "top": 1498.0,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate127",
       "left": 1075.2,
-      "top": 1498.0,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate128",
       "left": 1228.8,
-      "top": 1498.0,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate129",
       "left": 1382.3999999999999,
-      "top": 1498.0,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate130",
-      "left": 1536.0,
-      "top": 1498.0,
+      "left": 1536,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate131",
       "left": 1689.6,
-      "top": 1498.0,
+      "top": 1498,
       "attrs": {}
     },
     {
       "type": "wokwi-flip-flop-d",
       "id": "gate132",
-      "left": 0.0,
+      "left": 0,
       "top": 1622.8,
       "attrs": {}
     },

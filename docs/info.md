@@ -23,4 +23,4 @@ On hardware containing this design, select the project in Commander, set the pro
 
 ## External hardware
 
-None beyond the compatible Tiny Tapeout demo board, its switches and seven-segment display. This Verilog revision is not implemented in the original AND-gate Wokwi project. Manufacturing requires a successful new GDS build, precheck and separate portal submission.
+None beyond the compatible Tiny Tapeout demo board, its switches and seven-segment display. Manufacturing requires a successful GDS build, precheck and separate portal submission.

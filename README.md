@@ -2,7 +2,7 @@
 
 A small Verilog circuit for the **Tiny Tapeout GF 26f** shuttle using the GlobalFoundries 180 nm process. Choose **HELLO**, **HOPE**, **COOL**, or **SOUL** with two switches and watch the word play one letter at a time on the existing seven-segment display.
 
-[Source circuit](src/project.v) · [Build and precheck results](https://github.com/realwarrenlee/tiny-tapeout-and-gate/actions) · [Project datasheet](docs/info.md)
+[Source circuit](src/project.v) · [Build and precheck results](https://github.com/realwarrenlee/tiny-tapeout-word-player/actions) · [Project datasheet](docs/info.md)
 
 ## Circuit
 
@@ -55,21 +55,25 @@ Switch 3 controls speed independently of this table.
 4. Turn switches 1–3 off and press project reset. Expect **HELLO**.
 5. Try all four rows above, then toggle switch 3 to double the playback speed. Leave switches 4–8 off for simplicity.
 
-With manual clock stepping, a normal-speed character slot takes 128 pulses; fast takes 64. If playback is too fast or too slow, check the project clock. The old AND-gate Wokwi link is not a simulation of this Verilog design.
+With manual clock stepping, a normal-speed character slot takes 128 pulses; fast takes 64. If playback is too fast or too slow, check the project clock.
 
 ## Chip layout
 
-This revision replaces the original Wokwi AND gate with Verilog. The GF180 GDS workflow is retained; `info.yaml` now specifies the Verilog top module and source file instead of a Wokwi project ID.
+The GF180 GDS workflow builds the Verilog top module and source file specified in `info.yaml` into a **1×1 tile**.
 
-No word-player layout measurements or screenshots are available yet. The old AND-cell images and build metrics describe the previous circuit and are not evidence for this revision. Inspect the new build's 3D viewer after GDS generation and precheck succeed.
+![Generated GF180 word-player tile layout](docs/word-player-layout.png)
+
+The full word-player tile rendered by the GDS build, including filler and support cells. This is generated chip-layout artwork, not a microscope image. The [first word-player GDS build, precheck and viewer](https://github.com/realwarrenlee/tiny-tapeout-word-player/actions/runs/47627985135) passed. Check the latest main-branch run for the final repository revision.
+
+[Explore the layout in 3D](https://gds-viewer.tinytapeout.com/?model=https://realwarrenlee.github.io/tiny-tapeout-word-player/tinytapeout.oas&pdk=gf180mcuD).
 
 ## Validation and submission
 
 - RTL simulation: **2 tests passed**, covering all four words, both speeds, letter and word gaps, repetition, reset, input changes, and unused I/O.
-- New GDS build and Tiny Tapeout precheck: pending.
-- 1×1 tile fit and the local notes' 1,000-transistor target: unverified. Generic synthesis cells are not a mapped transistor count.
+- GDS build, Tiny Tapeout precheck and viewer: **passed** for the first word-player build linked above; final main-branch checks are available in Actions.
+- 1×1 tile: built successfully. The local notes' 1,000-transistor target remains unverified; standard-cell counts are not transistor counts.
 - Physical-board testing: not performed.
-- Manufacturing submission: not performed. The previous AND-gate build and precheck results do not validate this revision.
+- Manufacturing submission: not performed.
 
 The supplied workshop guide describes a Wokwi submission. This upgrade uses Verilog; confirm the workshop accepts that route before submitting the revision. A passing GitHub build is separate from manufacturing submission. After the new GDS build and precheck pass, inspect its layout and submit the intended revision through the Tiny Tapeout portal on **TTGF26f**.
 
@@ -82,8 +86,8 @@ The supplied workshop guide describes a Wokwi submission. This upgrade uses Veri
 - [test/test.py](test/test.py): cycle-by-cycle functional regression.
 - [tools/render_preview.py](tools/render_preview.py): regenerate the GIF after running the tests; requires Pillow (`pip install Pillow`).
 
-To rebuild a changed circuit, update the Verilog, run the tests, push the revision, and check **Actions → gds**. After GDS and precheck pass, submit a new revision through the portal. Editing the old Wokwi project no longer changes this design.
+To rebuild a changed circuit, update the Verilog, run the tests, push to **main**, and check **Actions → gds**. After GDS and precheck pass, submit a new revision through the portal.
 
 ## License
 
-Project-specific circuit and documentation contributions are licensed under the [MIT License](LICENSE). Inherited files from the [Tiny Tapeout GF Wokwi template](https://github.com/TinyTapeout/ttgf-wokwi-template) retain their Apache-2.0 license; its text is preserved in [LICENSE-APACHE](LICENSE-APACHE).
+Project-specific circuit and documentation contributions are licensed under the [MIT License](LICENSE). Inherited Tiny Tapeout template files retain their Apache-2.0 license; its text is preserved in [LICENSE-APACHE](LICENSE-APACHE).

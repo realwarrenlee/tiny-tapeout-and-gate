@@ -1,39 +1,68 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/wokwi_test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# Tiny Tapeout AND Gate
 
-# Tiny Tapeout Wokwi Project Template
+A two-input AND gate designed in Wokwi and built for the **Tiny Tapeout GF 26f** shuttle using the GlobalFoundries 180 nm process. The main output turns on only when both inputs are high.
 
-- [Read the documentation for project](docs/info.md)
+[Simulate the circuit](https://wokwi.com/projects/482634239650811905) · [Build and precheck results](https://github.com/realwarrenlee/tiny-tapeout-and-gate/actions/runs/47613366576) · [Project datasheet](docs/info.md)
 
-## What is Tiny Tapeout?
+## Circuit
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+DIP switches 1 and 2 feed the AND gate through the Tiny Tapeout input block. Its output connects to OUT0, which drives the top segment of the display. The image shows both inputs high and the top segment lit.
 
-To learn more and get started, visit https://tinytapeout.com.
+![Wokwi AND gate circuit with both inputs high](docs/42135c613bdc07bd.jpeg)
 
-## Wokwi Projects
+## Pinout
 
-Edit the [info.yaml](info.yaml) and change the `wokwi_id` to the ID of your Wokwi project. You can find the ID in the URL of your project, it's the big number after `wokwi.com/projects/`.
+| Pin | Function |
+| --- | --- |
+| ui[0] | Input A, DIP switch 1 |
+| ui[1] | Input B, DIP switch 2 |
+| uo[0] | A AND B, top display segment |
+| ui[4]–ui[7] | Pass-through inputs retained from the workshop template |
+| uo[4]–uo[7] | Mirror the corresponding inputs 4–7 |
+| ui[2]–ui[3], uo[1]–uo[3] | Unused |
 
-The GitHub action will automatically fetch the digital netlist from Wokwi and build the ASIC files.
+This is a combinational design: it does not use the clock or reset.
 
-## Enable GitHub actions to build the results page
+## Truth table
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+| A | B | OUT0 |
+| --- | --- | --- |
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
 
-## Resources
+## Try it
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+1. Open the [Wokwi project](https://wokwi.com/projects/482634239650811905) and press **Play**.
+2. Toggle DIP switches **1** and **2** through all four input combinations. You can select the switch block and use the number keys.
+3. Compare the top display segment with the truth table. It should light only for **11**.
+4. Switches 5–8 demonstrate the template's pass-through connections to outputs 4–7.
 
-## What next?
+On a Tiny Tapeout demo board, select this design after it has been manufactured, then apply the same inputs and check output 0.
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+## Chip layout
+
+The generated layout contains one AND standard cell and seven buffer/delay cells, excluding filler and tap cells. The build reports 0.508% utilisation and 790 µm of wire length.
+
+![Generated GlobalFoundries 180 nm chip layout in the 3D viewer](docs/4ef3194fc3a98077.jpeg)
+
+## Validation and submission
+
+- All four AND truth-table cases were verified in Wokwi.
+- The GDS build and viewer generation passed.
+- All **13 Tiny Tapeout prechecks** passed for commit [48054d1](https://github.com/realwarrenlee/tiny-tapeout-and-gate/commit/48054d10668960bc85a23a6fb071a6335aec1dc0).
+- Manufacturing submission is pending the workshop coupon and final submission.
+
+## Repository
+
+- [info.yaml](info.yaml): project metadata and pin labels.
+- [docs/info.md](docs/info.md): circuit operation and test instructions.
+- [.github/workflows](.github/workflows): layout and documentation builds.
+- [src](src): template source files; the build fetches the circuit netlist from the Wokwi project specified in info.yaml.
+
+To rebuild a changed circuit, save it in Wokwi and run **Actions → gds → Run workflow**. After the build and precheck pass, submit the new revision through the Tiny Tapeout portal.
+
+## License
+
+[Apache License 2.0](LICENSE).
